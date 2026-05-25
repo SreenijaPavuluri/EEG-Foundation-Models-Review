@@ -1,0 +1,77 @@
+======================================================================
+CASE STUDIES — MedRAG-TE vs NaiveRAG on Real PubMedQA
+======================================================================
+
+
+CASE 1: MedRAG-TE CORRECT, NaiveRAG WRONG
+Question: Is eligibility for a chemotherapy protocol a good prognostic factor for invasive bladder cancer after radical cystectomy?
+Gold Answer: yes
+NaiveRAG Prediction: no
+MedRAG-TE Prediction: yes
+
+NaiveRAG top-3 retrieved docs:
+  [1] [PMID 20019971] Year: 2006 | Type: Cohort Study | Cosine: 0.590 | TemporalW: 1.000 | EvidenceW: 1.000 | Final: 0.590
+      Text: The nuclear matrix protein 22 (NMP22) assay has been shown to have greater sensitivity for the diagnosis and detection of recurrent urothelial carcinoma of the bladder (UCB) over that of traditional u...
+  [2] [PMID 24053616] Year: 2008 | Type: Cohort Study | Cosine: 0.579 | TemporalW: 1.000 | EvidenceW: 1.000 | Final: 0.579
+      Text: To determine the association between preoperative serum albumin and mortality and postoperative complications after radical cystectomy (RC) and urinary diversion. We conducted a retrospective review o...
+  [3] [PMID 27509369] Year: 2009 | Type: Cohort Study | Cosine: 0.556 | TemporalW: 1.000 | EvidenceW: 1.000 | Final: 0.556
+      Text: To determine the effect of diagnostic ureteroscopy on intravesical recurrence in patients with upper tract urothelial carcinoma (UTUC) after radical nephroureterec¬tomy (RNU). We conducted a retrospec...
+
+MedRAG-TE top-3 retrieved docs:
+  [1] [PMID 25432525] Year: 2008 | Type: Clinical Practice Guideline | Cosine: 0.433 | TemporalW: 0.202 | EvidenceW: 1.000 | Final: 0.087
+      Text: To evaluate the staging accuracy of preoperative multiparametric MRI (mp-MRI), its influence on the technique of radical retropubic prostatectomy (RRP), and its value for daily clinical practice. A to...
+  [2] [PMID 27509369] Year: 2009 | Type: Cohort Study | Cosine: 0.556 | TemporalW: 0.223 | EvidenceW: 0.700 | Final: 0.087
+      Text: To determine the effect of diagnostic ureteroscopy on intravesical recurrence in patients with upper tract urothelial carcinoma (UTUC) after radical nephroureterec¬tomy (RNU). We conducted a retrospec...
+  [3] [PMID 26350371] Year: 2009 | Type: Cohort Study | Cosine: 0.526 | TemporalW: 0.223 | EvidenceW: 0.700 | Final: 0.082
+      Text: Preoperative/neoadjuvant therapy (NT) is increasingly utilized for the treatment of pancreatic ductal adenocarcinoma (PDAC). However, little data exist regarding information on the use of additional p...
+
+Analysis: NaiveRAG retrieved articles from years [2006, 2008, 2009]. MedRAG-TE retrieved more recent articles from [2008, 2009, 2009], leading to the correct answer.
+
+
+CASE 2: BOTH CORRECT (Explainability Demonstration)
+Question: Delayed imaging in routine CT examinations of the abdomen and pelvis: is it worth the additional cost of radiation and time?
+Gold Answer: no
+NaiveRAG Prediction: no
+MedRAG-TE Prediction: no
+
+MedRAG-TE top-3 retrieved docs with full explanation:
+  [1] [PMID 25060597] Year: 2008 | Type: Clinical Practice Guideline | Cosine: 0.358 | TemporalW: 0.202 | EvidenceW: 1.000 | Final: 0.072
+      Text: Approximately 5% of all abdominal computed tomography (CT) and magnetic resonance imaging (MRI) scans reveal an adrenal incidentaloma. Although most adrenal incidentalomas are benign non-functioning a...
+  [2] [PMID 26375322] Year: 2009 | Type: Cohort Study | Cosine: 0.458 | TemporalW: 0.223 | EvidenceW: 0.700 | Final: 0.072
+      Text: Ultrasound (US) is the first-line diagnostic study for evaluating gallstone disease and is considered the test of choice for diagnosing acute cholecystitis (AC). However, computed tomography (CT) is u...
+  [3] [PMID 26683392] Year: 2009 | Type: Cohort Study | Cosine: 0.446 | TemporalW: 0.223 | EvidenceW: 0.700 | Final: 0.070
+      Text: A novel protocol to standardize the emergency center (EC) management of abdominal trauma in children was developed and implemented at our trauma center. The purpose of this study was to evaluate wheth...
+
+This demonstrates the explainability feature: each retrieved document
+is tagged with its real PMID, publication year, evidence type,
+temporal weight, evidence weight, and final composite score.
+
+
+CASE 3: MedRAG-TE WRONG (Failure Analysis)
+Question: Does the SCL 90-R obsessive-compulsive dimension identify cognitive impairments?
+Gold Answer: yes
+NaiveRAG Prediction: no
+MedRAG-TE Prediction: no
+
+MedRAG-TE top-3 retrieved docs:
+  [1] [PMID 26613263] Year: 2009 | Type: Randomized Controlled Trial | Cosine: 0.440 | TemporalW: 0.223 | EvidenceW: 0.850 | Final: 0.083
+      Text: Serotonin reuptake inhibitors (SRIs) are a first-line treatment for obsessive-compulsive disorder (OCD). Yet, most patients with OCD who are taking SRIs do not show excellent response. Recent studies ...
+  [2] [PMID 27710870] Year: 2009 | Type: Research Article | Cosine: 0.549 | TemporalW: 0.223 | EvidenceW: 0.650 | Final: 0.080
+      Text: The Seeking Proxies for Internal States (SPIS) hypothesis predicts that obsessive-compulsive disorder (OCD) is associated with a deficit in subjective convictions, which may lead to a reliance on exte...
+  [3] [PMID 21967987] Year: 2006 | Type: Randomized Controlled Trial | Cosine: 0.554 | TemporalW: 0.165 | EvidenceW: 0.850 | Final: 0.078
+      Text: Compulsivity is a hallmark of drug addiction and in animal models is measured by consecutive incorrect responses to a previously rewarded stimulus during reversal learning. The aim of this study was t...
+
+Failure Analysis: The temporal and evidence weighting may over-prioritize
+recent high-quality studies, potentially missing established findings
+from older but relevant literature. The flan-t5-small generator's
+limited capacity may also contribute to parsing errors.
+
+======================================================================
+
+Summary over 200 questions:
+  MedRAG-TE wins: 5
+  NaiveRAG wins: 11
+  Both correct: 66
+  Neither correct: 118
+
+All cases drawn from real PubMedQA pqa_labeled (seed=42)

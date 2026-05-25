@@ -1,0 +1,7 @@
+n_questions: 200
+seed: 42
+top_k: 5
+lambda_decay: 0.1
+current_year: 2024
+corpus_dir: data/processed
+results_dir: results
